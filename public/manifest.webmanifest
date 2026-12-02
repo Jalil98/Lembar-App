@@ -1,0 +1,16 @@
+{
+  "name": "Lembar",
+  "short_name": "Lembar",
+  "description": "Jadwal harian, catatan, cerita, dan scan tulisan tangan dengan pengingat.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EFE6DC",
+  "theme_color": "#62778B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
