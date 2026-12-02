@@ -1,0 +1,98 @@
+/* Gaya halaman login */
+@import '../shared/theme.css';
+
+body.auth-page { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
+
+.auth {
+  min-height: 100vh; min-height: 100svh; max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 440px); gap: clamp(32px, 6vw, 96px); align-items: center;
+  padding: max(28px, env(safe-area-inset-top)) clamp(20px, 5vw, 64px) max(28px, env(safe-area-inset-bottom));
+}
+
+/* Sisi perkenalan */
+.auth-intro { position: relative; display: flex; flex-direction: column; gap: 22px; }
+.auth-intro .brand { align-self: flex-start; }
+.auth-title { font-size: clamp(42px, 6.2vw, 80px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; max-width: 9ch; }
+.auth-title .w { display: inline-block; }
+.auth-lead { font-size: 18px; color: var(--muted); max-width: 40ch; }
+.auth-preview { position: relative; height: 230px; margin-top: 10px; }
+.pv-card { position: absolute; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 22px; min-width: 210px; }
+.pv-card small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.pv-card b { font: 700 16px var(--font-head); }
+.pv-card b.serif { font-family: var(--font-serif); font-size: 19px; }
+.pv-a { left: 0; top: 10px; rotate: -4deg; }
+.pv-b { left: 200px; top: 70px; rotate: 3deg; z-index: 2; }
+.pv-c { left: 60px; top: 140px; rotate: -2deg; }
+.pv-bar { display: block; height: 6px; width: 120px; border-radius: 9px; margin-top: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2, #7DD3FC)); }
+.pv-chip { align-self: flex-start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--warm-soft); color: var(--warm-text); }
+.auth-preview .fb1 { width: 110px; height: 110px; left: 380px; top: -10px; }
+.auth-preview .fb2 { width: 48px; height: 48px; left: 330px; top: 170px; animation-delay: -4s; }
+
+/* Panel formulir */
+.auth-panel { border-radius: 32px; padding: clamp(24px, 3.4vw, 36px); --glass-a: 0.62; }
+[data-scheme="dark"] .auth-panel { --glass-a: 0.6; }
+#auth-view { display: flex; flex-direction: column; gap: 18px; }
+.auth-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.auth-head p { margin-top: 6px; font-size: 15px; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+.auth-tabs .seg { min-height: 44px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form .field > span { margin-bottom: 0; }
+.input-wrap { position: relative; display: flex; }
+.input-wrap .input { font-size: 16px; min-height: 50px; }
+.pw-toggle { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 42px; height: 42px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); display: grid; place-items: center; }
+.pw-toggle.on { color: var(--accent-text); }
+.input-wrap:has(.pw-toggle) .input { padding-right: 50px; }
+.input:disabled { opacity: 0.55; }
+.form-msg { min-height: 0; font-size: 14px; font-weight: 500; color: var(--danger); }
+.form-msg:empty { display: none; }
+.form-msg.ok { color: #1F7A4D; }
+[data-scheme="dark"] .form-msg { color: #FF9A92; }
+[data-scheme="dark"] .form-msg.ok { color: #7FE0B0; }
+.btn { min-height: 50px; font-size: 15px; }
+.btn.loading { color: transparent; position: relative; pointer-events: none; }
+.btn.loading::after { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.alt-actions { display: flex; flex-direction: column; gap: 10px; }
+.guest-link { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; padding: 10px; border-radius: 14px; font-weight: 600; color: var(--accent-text); }
+.guest-link small { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.guest-link:hover { background: var(--accent-soft); }
+.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 6px; border: 0; border-radius: 12px; background: transparent; font-weight: 600; color: var(--muted); }
+.fine { font-size: 12.5px; text-align: center; }
+.notice-box { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--warm-soft); color: var(--warm-text); font-size: 13px; line-height: 1.45; }
+.notice-box code { font-size: 12px; background: rgba(0, 0, 0, 0.06); padding: 1px 5px; border-radius: 5px; }
+.pw-meter { height: 5px; border-radius: 9px; background: var(--line); overflow: hidden; margin-top: -6px; }
+.pw-meter span { display: block; height: 100%; width: 0; border-radius: 9px; background: var(--danger); transition: width 0.3s ease, background 0.3s ease; }
+.pw-meter span[data-level="ok"] { background: var(--warm); }
+.pw-meter span[data-level="strong"] { background: #1F9A5E; }
+.sent { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 10px 0; }
+.sent .bubble-orb { color: #1F9A5E; }
+
+#toast-root { position: fixed; z-index: 90; left: 50%; bottom: 28px; transform: translateX(-50%); }
+
+@media (max-width: 900px) {
+  .auth { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; padding-top: max(24px, env(safe-area-inset-top)); }
+  .auth-intro { gap: 14px; }
+  .auth-title { font-size: clamp(38px, 11vw, 54px); max-width: none; }
+  .auth-lead { font-size: 16px; }
+  .auth-preview { display: none; }
+  .auth-panel { border-radius: 28px; }
+}
+
+/* Tema Krem: panel diagonal biru keabuan di sisi perkenalan */
+[data-theme="cream"] .auth-page .bg::after {
+  content: ""; position: absolute; top: -20vh; left: -14vw; width: 62vw; height: 140vh;
+  background: linear-gradient(175deg, #62778B 0%, #6C8195 55%, #8597A9 100%);
+  transform: rotate(9deg); border-radius: 0 180px 180px 0;
+  box-shadow: 0 30px 90px rgba(60, 70, 90, 0.18), inset -1px 0 0 rgba(255, 255, 255, 0.25);
+}
+[data-theme="cream"] .auth-intro { color: #FFFFFF; }
+[data-theme="cream"] .auth-intro .brand { color: #FFFFFF; }
+[data-theme="cream"] .auth-lead { color: rgba(255, 255, 255, 0.95); font-weight: 500; text-shadow: 0 1px 2px rgba(40, 50, 65, 0.25); }
+[data-theme="cream"] .auth-title { text-shadow: 0 2px 18px rgba(40, 50, 65, 0.18); }
+[data-theme="cream"] .pv-card { color: var(--text); }
+@media (max-width: 900px) {
+  [data-theme="cream"] .auth-page .bg::after { top: -40px; left: -10vw; width: 120vw; height: 400px; transform: rotate(-4deg); border-radius: 0 0 90px 90px; }
+}
