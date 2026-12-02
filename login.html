@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id" data-theme="cream" data-scheme="light" data-accent="dusty" data-glass="tinted">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFE6DC">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lembar">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Masuk ke Lembar: jadwal harian, catatan, cerita, dan scan tulisan tangan.">
+  <title>Masuk · Lembar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <div class="bg" aria-hidden="true">
+    <div class="bg-inner">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    </div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="auth" id="main">
+    <!-- Sisi kiri: perkenalan -->
+    <section class="auth-intro" aria-labelledby="intro-title">
+      <a class="brand" href="./index.html" aria-label="Lembar"><span class="brand-mark">L</span><span class="brand-name">Lembar</span></a>
+      <h1 id="intro-title" class="auth-title"><span class="w">Harimu,</span> <span class="w">tertata</span> <span class="w">rapi.</span></h1>
+      <p class="auth-lead">Jadwal, catatan, cerita, dan tulisan tangan dalam satu ruang. Tersinkron di HP dan laptop.</p>
+      <div class="auth-preview" aria-hidden="true">
+        <div class="glass pv-card pv-a"><small>09:00</small><b>Meeting tim</b><span class="pv-bar"></span></div>
+        <div class="glass pv-card pv-b"><small>Pengingat</small><b>Review konten</b><span class="pv-chip">13:00</span></div>
+        <div class="glass pv-card pv-c"><small>Cerita</small><b class="serif">Jahitan Pertama</b></div>
+        <span class="float-bubble fb1"></span><span class="float-bubble fb2"></span>
+      </div>
+    </section>
+
+    <!-- Sisi kanan: formulir -->
+    <section class="auth-panel glass" aria-label="Formulir masuk">
+      <div id="auth-view"></div>
+    </section>
+  </main>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script type="module" src="/src/auth/login.js"></script>
+</body>
+</html>

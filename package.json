@@ -1,0 +1,30 @@
+{
+  "name": "lembar",
+  "version": "1.0.0",
+  "description": "Aplikasi jadwal harian, tugas, catatan, dan cerita",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node server.js",
+    "build": "vite build",
+    "build:single": "PAGE=index vite build --mode single && PAGE=login vite build --mode single",
+    "start": "vite build && node server.js",
+    "docs:shots": "node scripts/screenshot.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/selfie_segmentation": "^0.1.1675465747",
+    "@supabase/supabase-js": "^2.119.2",
+    "adhan": "^4.4.6",
+    "express": "^5.3.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.28",
+    "motion": "^14.14.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "vite": "^8.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "type": "module",
+  "private": true,
+  "author": "Jali"
+}
